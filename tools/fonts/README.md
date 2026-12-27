@@ -25,12 +25,18 @@ These fonts are essential for:
 ./install.sh
 ```
 
+Fonts are installed as Homebrew casks, so Homebrew is required. Fonts that are already installed are skipped; update them with `brew upgrade --cask`.
+
 ## Included Fonts
 
 ### MesloLGS NF
 - **Recommended for**: Powerlevel10k
 - **Description**: Specifically tuned for P10k with perfect symbol alignment
 - **Variants**: Regular, Bold, Italic, Bold Italic
+
+### MesloLGS Nerd Font
+- **Used by**: the Ghostty and Alacritty configs in this repo
+- **Description**: The Nerd Fonts build of Meslo LG; a separate font family from MesloLGS NF
 
 ### SauceCodePro Nerd Font
 - **Base**: Source Code Pro
@@ -83,9 +89,9 @@ Add to `settings.json`:
 
 ## Verifying Installation
 
-Run this command to see all installed Nerd Fonts:
+Run this command to see the fonts installed through Homebrew:
 ```bash
-fc-list | grep -i "nerd font" | cut -d: -f2 | sort -u
+brew list --cask | grep '^font-'
 ```
 
 ## Troubleshooting
@@ -97,8 +103,7 @@ fc-list | grep -i "nerd font" | cut -d: -f2 | sort -u
 
 ### Font not appearing in font list
 1. Check installation path: `ls ~/Library/Fonts/*Nerd*`
-2. Refresh font cache: `fc-cache -f`
-3. Restart applications that use fonts
+2. Restart applications that use fonts
 
 ### Wrong font variant loading
 Some applications cache fonts. Try:
